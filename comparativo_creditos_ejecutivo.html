@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Comparativo Ejecutivo de Créditos</title>
+<style>
+:root {
+  --navy:#0B1F33; --blue:#2457A6; --white:#FFFFFF; --gray:#667085; --dark:#1F2933;
+  --line:#E5E7EB; --soft:#F6F8FB; --success:#23856D; --warn:#B7791F; --risk:#B54747;
+  --shadow:0 18px 45px rgba(11,31,51,.08);
+}
+* { box-sizing:border-box; }
+html,body { margin:0; height:100%; font-family: Inter, Helvetica, Arial, sans-serif; color:var(--dark); background:linear-gradient(135deg,#F7F9FC 0%,#FFFFFF 55%,#EEF3FA 100%); }
+button { font-family:inherit; }
+.deck { min-height:100vh; display:flex; flex-direction:column; }
+.topbar { height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 36px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.88); backdrop-filter:blur(12px); position:sticky; top:0; z-index:10; }
+.brand { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--navy); letter-spacing:-.02em; }
+.mark { width:28px; height:28px; border-radius:8px; background:var(--navy); position:relative; }
+.mark:after { content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:var(--blue); right:4px; bottom:4px; }
+.nav { display:flex; align-items:center; gap:8px; color:var(--gray); font-size:14px; }
+.nav button { border:1px solid var(--line); background:white; color:var(--navy); border-radius:999px; padding:9px 13px; cursor:pointer; min-width:42px; }
+.nav button:hover { border-color:#B8C7D9; }
+.progress { height:3px; background:#D7E2F0; }
+.progress > div { height:100%; width:20%; background:var(--blue); transition:width .25s ease; }
+.slide { display:none; flex:1; padding:46px 56px 32px; }
+.slide.active { display:block; }
+.frame { max-width:1180px; margin:0 auto; min-height:calc(100vh - 145px); display:flex; flex-direction:column; }
+.eyebrow { color:var(--blue); text-transform:uppercase; letter-spacing:.12em; font-weight:700; font-size:12px; margin-bottom:14px; }
+h1 { color:var(--navy); font-size:clamp(34px,4.2vw,58px); line-height:1.02; margin:0 0 18px; letter-spacing:-.045em; max-width:1020px; }
+h2 { color:var(--navy); font-size:clamp(27px,3vw,42px); line-height:1.08; margin:0 0 12px; letter-spacing:-.035em; max-width:1080px; }
+.sub { color:var(--gray); font-size:clamp(16px,1.4vw,20px); line-height:1.55; max-width:880px; margin:0 0 28px; }
+.grid { display:grid; gap:18px; }
+.kpis { grid-template-columns:repeat(4,1fr); margin:22px 0 24px; }
+.card { background:white; border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow); }
+.klabel { color:var(--gray); font-size:13px; font-weight:650; margin-bottom:10px; }
+.kvalue { color:var(--navy); font-size:30px; font-weight:780; letter-spacing:-.04em; }
+.kcontext { color:var(--gray); font-size:13px; margin-top:8px; line-height:1.4; }
+.two { grid-template-columns:1.05fr .95fr; align-items:stretch; }
+.three { grid-template-columns:repeat(3,1fr); }
+.insight { border-left:4px solid var(--blue); padding:16px 18px; background:#F4F7FB; border-radius:0 14px 14px 0; line-height:1.5; }
+.table-wrap { overflow:auto; border:1px solid var(--line); border-radius:18px; background:white; box-shadow:var(--shadow); }
+table { width:100%; border-collapse:collapse; min-width:760px; }
+th,td { padding:16px 18px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; }
+th { color:var(--gray); font-size:12px; text-transform:uppercase; letter-spacing:.08em; background:#FAFBFD; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+tr:last-child td { border-bottom:none; }
+.badge { display:inline-flex; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#EDF2F8; color:var(--navy); }
+.badge.low { background:#EAF6F2; color:var(--success); }
+.badge.mid { background:#FFF5E1; color:var(--warn); }
+.badge.high { background:#FBEAEA; color:var(--risk); }
+.chart { background:white; border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:var(--shadow); min-height:360px; }
+.chart-title { font-size:15px; font-weight:750; color:var(--navy); margin-bottom:8px; }
+.chart-note { color:var(--gray); font-size:13px; margin-bottom:22px; }
+.bar-row { display:grid; grid-template-columns:170px 1fr 86px; align-items:center; gap:14px; margin:18px 0; }
+.bar-label { color:var(--dark); font-size:14px; }
+.bar-track { height:18px; background:#EEF2F6; border-radius:999px; overflow:hidden; }
+.bar { height:100%; background:var(--blue); border-radius:999px; }
+.bar.risk { background:var(--risk); }
+.bar.warn { background:var(--warn); }
+.bar-val { text-align:right; color:var(--navy); font-weight:750; font-variant-numeric:tabular-nums; }
+.stack { height:34px; border-radius:999px; overflow:hidden; display:flex; background:#EFF3F8; }
+.principal { background:#AFC3DF; }
+.interest { background:var(--blue); }
+.legend { display:flex; gap:18px; flex-wrap:wrap; color:var(--gray); font-size:13px; margin-top:16px; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:7px; vertical-align:middle; background:var(--blue); }
+.dot.p { background:#AFC3DF; }
+.rec { background:var(--navy); color:white; border-radius:22px; padding:30px; box-shadow:var(--shadow); }
+.rec h3 { margin:0 0 10px; font-size:24px; letter-spacing:-.02em; }
+.rec p { color:#D8E2EF; line-height:1.55; margin:0 0 18px; }
+.rec .mini { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.rec .mini div { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:14px; }
+.rec b { color:white; display:block; margin-bottom:4px; }
+.footer { margin-top:auto; padding-top:22px; color:#8A96A8; font-size:12px; display:flex; justify-content:space-between; gap:20px; }
+.pillrow { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.pill { border:1px solid #C9D6E6; color:var(--navy); background:white; border-radius:999px; padding:10px 14px; font-size:13px; font-weight:700; }
+.callout { background:#F4F7FB; border:1px solid #DDE8F5; border-radius:18px; padding:22px; }
+ol.next { margin:0; padding-left:20px; line-height:1.8; color:var(--dark); }
+@media (max-width:900px) {
+  .topbar { padding:0 18px; }
+  .slide { padding:30px 18px 24px; }
+  .kpis, .two, .three { grid-template-columns:1fr; }
+  .bar-row { grid-template-columns:1fr; gap:7px; }
+  .bar-val { text-align:left; }
+  .rec .mini { grid-template-columns:1fr; }
+  .nav span { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <header class="topbar">
+    <div class="brand"><div class="mark"></div><span>Comparativo de Créditos</span></div>
+    <div class="nav">
+      <button onclick="prevSlide()" aria-label="Anterior">←</button>
+      <span id="counter">1 / 5</span>
+      <button onclick="nextSlide()" aria-label="Siguiente">→</button>
+    </div>
+  </header>
+  <div class="progress"><div id="progress"></div></div>
+
+  <section class="slide active">
+    <div class="frame">
+      <div class="eyebrow">Resumen ejecutivo</div>
+      <h1>Para el mismo monto, el crédito hipotecario optimiza flujo mensual; el automotriz ofrece el mejor balance entre costo, plazo y riesgo.</h1>
+      <p class="sub">Comparativo ilustrativo de cuatro alternativas de financiamiento normalizadas a <b>$100,000 MXN</b>. Las cifras deben reemplazarse con cotizaciones reales antes de tomar una decisión.</p>
+      <div class="grid kpis">
+        <div class="card"><div class="klabel">Menor pago mensual</div><div class="kvalue">$1,066</div><div class="kcontext">Hipotecario, por mayor plazo</div></div>
+        <div class="card"><div class="klabel">Menor interés total</div><div class="kvalue">$45,908</div><div class="kcontext">Automotriz entre plazos comparables</div></div>
+        <div class="card"><div class="klabel">Mayor costo financiero</div><div class="kvalue">$155,943</div><div class="kcontext">Tarjeta / revolvente</div></div>
+        <div class="card"><div class="klabel">Recomendación base</div><div class="kvalue">Cotizar CAT</div><div class="kcontext">Comparar costo total, no solo tasa</div></div>
+      </div>
+      <div class="grid two">
+        <div class="insight"><b>Lectura ejecutiva:</b> si la prioridad es liquidez mensual, gana el hipotecario; si la prioridad es costo total y disciplina de pago, conviene privilegiar créditos con plazo definido y garantía.</div>
+        <div class="insight"><b>Riesgo clave:</b> los créditos revolventes pueden parecer flexibles, pero concentran el mayor costo financiero si el saldo no se liquida rápidamente.</div>
+      </div>
+      <div class="footer"><span>Supuestos: sistema francés, tasa fija anual, pagos mensuales, sin comisiones, seguros ni IVA.</span><span>Usa ← → o barra espaciadora</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="eyebrow">KPIs comparables</div>
+      <h2>El pago mensual baja cuando el plazo se extiende, pero el costo total puede crecer de forma significativa.</h2>
+      <p class="sub">Misma base de comparación: $100,000 MXN financiados bajo amortización mensual.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tipo de crédito</th><th class="num">Tasa anual</th><th class="num">Plazo</th><th class="num">Pago mensual</th><th class="num">Interés total</th><th class="num">Total pagado</th><th>Riesgo</th></tr></thead>
+          <tbody>
+            <tr><td><b>Hipotecario</b><br><span style="color:#667085;font-size:12px">Inmueble</span></td><td class="num">11.5%</td><td class="num">20 años</td><td class="num">$1,066</td><td class="num">$155,943</td><td class="num">$255,943</td><td><span class="badge low">Bajo</span></td></tr><tr><td><b>Automotriz</b><br><span style="color:#667085;font-size:12px">Vehículo</span></td><td class="num">16.0%</td><td class="num">5 años</td><td class="num">$2,432</td><td class="num">$45,908</td><td class="num">$145,908</td><td><span class="badge mid">Medio</span></td></tr><tr><td><b>Personal</b><br><span style="color:#667085;font-size:12px">Sin garantía</span></td><td class="num">35.0%</td><td class="num">3 años</td><td class="num">$4,524</td><td class="num">$62,850</td><td class="num">$162,850</td><td><span class="badge high">Alto</span></td></tr><tr><td><b>Tarjeta / Revolvente</b><br><span style="color:#667085;font-size:12px">Sin garantía</span></td><td class="num">65.0%</td><td class="num">2 años</td><td class="num">$7,544</td><td class="num">$81,047</td><td class="num">$181,047</td><td><span class="badge high">Muy alto</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer"><span>Nota: CAT, comisiones, seguros y penalizaciones pueden cambiar el ranking final.</span><span>2 / 5</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="eyebrow">Gráfica 1 · Flujo mensual</div>
+      <h2>La tarjeta exige el mayor flujo mensual bajo amortización acelerada; el hipotecario reduce presión mensual por plazo.</h2>
+      <div class="grid two">
+        <div class="chart">
+          <div class="chart-title">Pago mensual estimado por $100,000 MXN</div>
+          <div class="chart-note">MXN por mes</div>
+          <div class="bar-row"><div class="bar-label">Hipotecario</div><div class="bar-track"><div class="bar " style="width:14.1%"></div></div><div class="bar-val">$1,066</div></div><div class="bar-row"><div class="bar-label">Automotriz</div><div class="bar-track"><div class="bar " style="width:32.2%"></div></div><div class="bar-val">$2,432</div></div><div class="bar-row"><div class="bar-label">Personal</div><div class="bar-track"><div class="bar " style="width:60.0%"></div></div><div class="bar-val">$4,524</div></div><div class="bar-row"><div class="bar-label">Tarjeta / Revolvente</div><div class="bar-track"><div class="bar risk" style="width:100.0%"></div></div><div class="bar-val">$7,544</div></div>
+        </div>
+        <div class="callout">
+          <h3 style="margin-top:0;color:var(--navy);font-size:24px;">Implicación para decisión</h3>
+          <p style="line-height:1.6;color:var(--gray);">El pago mensual no refleja por sí solo conveniencia. Un pago bajo puede esconder un plazo largo y mayor interés acumulado.</p>
+          <div class="pillrow">
+            <span class="pill">Liquidez: hipotecario</span>
+            <span class="pill">Disciplina: automotriz / personal</span>
+            <span class="pill">Flexibilidad cara: tarjeta</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Comparación normalizada; no sustituye cotización bancaria.</span><span>3 / 5</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="eyebrow">Gráfica 2 · Costo total</div>
+      <h2>El costo financiero se concentra en créditos de mayor tasa o mayor plazo; la tarjeta es la opción más costosa en tasa.</h2>
+      <div class="grid two">
+        <div class="chart">
+          <div class="chart-title">Composición del total pagado</div>
+          <div class="chart-note">Principal vs. intereses durante todo el plazo</div>
+          <div style="margin:18px 0 22px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>Hipotecario</b><span style="color:var(--navy);font-weight:750">$255,943</span></div><div class="stack"><div class="principal" style="width:39.1%"></div><div class="interest" style="width:60.9%"></div></div></div><div style="margin:18px 0 22px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>Automotriz</b><span style="color:var(--navy);font-weight:750">$145,908</span></div><div class="stack"><div class="principal" style="width:68.5%"></div><div class="interest" style="width:31.5%"></div></div></div><div style="margin:18px 0 22px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>Personal</b><span style="color:var(--navy);font-weight:750">$162,850</span></div><div class="stack"><div class="principal" style="width:61.4%"></div><div class="interest" style="width:38.6%"></div></div></div><div style="margin:18px 0 22px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><b>Tarjeta / Revolvente</b><span style="color:var(--navy);font-weight:750">$181,047</span></div><div class="stack"><div class="principal" style="width:55.2%"></div><div class="interest" style="width:44.8%"></div></div></div>
+          <div class="legend"><span><span class="dot p"></span>Principal</span><span><span class="dot"></span>Intereses</span></div>
+        </div>
+        <div class="chart">
+          <div class="chart-title">Tasa anual usada en el escenario</div>
+          <div class="chart-note">Mayor tasa = mayor sensibilidad al plazo</div>
+          <div class="bar-row"><div class="bar-label">Hipotecario</div><div class="bar-track"><div class="bar " style="width:17.7%"></div></div><div class="bar-val">11.5%</div></div><div class="bar-row"><div class="bar-label">Automotriz</div><div class="bar-track"><div class="bar " style="width:24.6%"></div></div><div class="bar-val">16.0%</div></div><div class="bar-row"><div class="bar-label">Personal</div><div class="bar-track"><div class="bar warn" style="width:53.8%"></div></div><div class="bar-val">35.0%</div></div><div class="bar-row"><div class="bar-label">Tarjeta / Revolvente</div><div class="bar-track"><div class="bar risk" style="width:100.0%"></div></div><div class="bar-val">65.0%</div></div>
+        </div>
+      </div>
+      <div class="footer"><span>Para créditos reales, usar CAT para incorporar comisiones, seguros y otros cargos.</span><span>4 / 5</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="frame">
+      <div class="eyebrow">Recomendación</div>
+      <h2>Elegir el crédito correcto depende de objetivo: liquidez, costo total, flexibilidad o velocidad de pago.</h2>
+      <div class="grid two">
+        <div class="rec">
+          <h3>Recomendación ejecutiva</h3>
+          <p>Usar el crédito hipotecario solo para activos de largo plazo; priorizar automotriz si existe garantía y plazo definido; evitar financiar saldos largos con tarjeta salvo que se liquide en el corto plazo.</p>
+          <div class="mini">
+            <div><b>1. Cotizar CAT</b><span>Comparar costo real anual.</span></div>
+            <div><b>2. Simular prepago</b><span>Medir ahorro de intereses.</span></div>
+            <div><b>3. Definir límite</b><span>Pago ≤ 30–35% del ingreso neto.</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--navy);font-size:24px;">Siguientes pasos</h3>
+          <ol class="next">
+            <li>Reemplazar supuestos con cotizaciones reales de cada institución.</li>
+            <li>Incluir CAT, comisión de apertura, seguros y penalizaciones.</li>
+            <li>Comparar escenarios: plazo original, prepago mensual y liquidación anticipada.</li>
+            <li>Seleccionar la alternativa con menor costo total dentro del flujo disponible.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="footer"><span>Entregable preparado como HTML ejecutivo, responsive e interactivo.</span><span>5 / 5</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+function show(i) {
+  current = (i + slides.length) % slides.length;
+  slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+  document.getElementById('counter').textContent = `${current + 1} / ${slides.length}`;
+  document.getElementById('progress').style.width = `${(current + 1) / slides.length * 100}%`;
+}
+function nextSlide() { show(current + 1); }
+function prevSlide() { show(current - 1); }
+document.addEventListener('keydown', e => {
+  if (['ArrowRight',' ','PageDown'].includes(e.key)) { e.preventDefault(); nextSlide(); }
+  if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); prevSlide(); }
+});
+show(0);
+</script>
+</body>
+</html>
